@@ -1,0 +1,92 @@
+import random
+import time
+#lista
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    def add(self, value):
+        new_node = Node(value)
+        # se vuota
+        if self.head is None:
+            self.head = new_node
+            return
+        # vai ultimo nodo
+        current = self.head
+        while current.next is not None:
+            current = current.next
+        current.next = new_node
+    def search(self, value):
+        current = self.head
+        while current is not None:
+            if current.value == value:
+                return True
+            current = current.next
+        return False
+#bst
+class TreeNode:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+class BST:
+    def __init__(self):
+        self.root = None
+    def add(self, value):
+        # primo
+        if self.root is None:
+            self.root = TreeNode(value)
+            return
+        current = self.root
+        while True:
+            #sinistra
+            if value < current.value:
+                if current.left is None:
+                    current.left = TreeNode(value)
+                    return
+                current = current.left
+            #destra
+            else:
+                if current.right is None:
+                    current.right = TreeNode(value)
+                    return
+                current = current.right
+    def search(self, value):
+        current = self.root
+        while current is not None:
+            if current.value == value:
+                return True
+            if value < current.value:
+                current = current.left
+            else:
+                current = current.right
+        return False
+#base
+# 1000 numeri casuali
+numbers = [random.randint(1, 10000) for i in range(1000)]
+linked_list = LinkedList()
+bst = BST()
+for n in numbers:
+    linked_list.add(n)
+    bst.add(n)
+target = numbers[499]
+print("Numero da cercare:", target)
+start = time.perf_counter()
+linked_list.search(target)
+end = time.perf_counter()
+time_list = end - start
+start = time.perf_counter()
+bst.search(target)
+end = time.perf_counter()
+time_bst = end - start
+print("\nTempo LinkedList:", time_list)
+print("Tempo BST:", time_bst)
+if time_list > time_bst:
+    faster = time_list / time_bst
+    print("\nIl BST è", round(faster, 2), "volte più veloce")
+else:
+    faster = time_bst / time_list
+    print("\nLa LinkedList è", round(faster, 2), "volte più veloce")

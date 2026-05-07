@@ -1,2 +1,0 @@
-# Pyton-SJA
-Esercitazioni pyton 
